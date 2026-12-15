@@ -1,0 +1,96 @@
+01_figura_ejes_sintaxis.py
+
+Resultado: correcto, sin advertencias.
+
+02_figura_ejes_ap.py
+A 12 V: corriente = 1.00 A.
+Resultado: correcto, sin advertencias.
+
+03_rotulos_estilos_sintaxis.py
+
+Resultado: correcto, sin advertencias.
+
+04_rotulos_estilos_ap.py
+A 12 V: 12 Ω conduce 1.00 A; 24 Ω conduce 0.50 A.
+Resultado: correcto, sin advertencias.
+
+05_lineas_puntos_sintaxis.py
+
+Resultado: correcto, sin advertencias.
+
+06_lineas_puntos_ap.py
+Diferencias captura - modelo en W: [ 0.    0.05 -0.1   0.05 -0.1 ]
+Resultado: correcto, sin advertencias.
+
+07_subgraficas_sintaxis.py
+
+Resultado: correcto, sin advertencias.
+
+08_subgraficas_ap.py
+
+Resultado: correcto, sin advertencias.
+
+09_exportar_sintaxis.py
+Guardados: 09_ejemplo.png y 09_ejemplo.svg
+Resultado: correcto, sin advertencias.
+
+10_exportar_ap.py
+Gráfica guardada en resultados/10_potencia.png y .svg.
+Resultado: correcto, sin advertencias.
+
+11_assert_sintaxis.py
+Tres comprobaciones correctas.
+Demostración controlada: Fallo intencional: 8 no es 9.
+Resultado: correcto, sin advertencias.
+
+12_assert_ap.py
+Referencia comprobada: 1.00 A y 12.00 W.
+Resultado: correcto, sin advertencias.
+
+13_tolerancias_sintaxis.py
+Suma representada: 0.30000000000000004
+Igualdad exacta con 0.3: False
+Comparaciones con tolerancia correctas.
+Resultado: correcto, sin advertencias.
+
+14_tolerancias_ap.py
+Cinco corrientes y cinco potencias coinciden con la referencia.
+Potencias verificadas en W: [ 0.    0.75  3.    6.75 12.  ]
+Resultado: correcto, sin advertencias.
+
+15_casos_limite_sintaxis.py
+Rechazo esperado: []
+Rechazo esperado: [-1]
+Rechazo esperado: [nan]
+Rechazo esperado: [inf]
+Casos habituales, frontera y entradas inválidas comprobados.
+Resultado: correcto, sin advertencias.
+
+16_casos_limite_ap.py
+Captura inválida rechazada: []
+Captura inválida rechazada: [-0.1]
+Captura inválida rechazada: [nan]
+Captura inválida rechazada: [inf]
+Potencias en W: [0.  5.9 6.  6.1]
+Cumplen el umbral del ejercicio: [ True  True  True False]
+Resultado: correcto, sin advertencias.
+
+17_integrador_sintaxis.py
+En x=3: serie A=6 y serie B=9; diferencia B-A=3.
+Resultado: correcto, sin advertencias.
+
+18_integrador_resistencias_ap.py
+Referencias numéricas y casos frontera comprobados.
+Comparación de dos escenarios óhmicos ideales
+A 12.00 V:
+- R=12 Ω: 1.00 A y 12.00 W.
+- R=24 Ω: 0.50 A y 6.00 W.
+Reducción de potencia de B respecto de A: 50.00 %.
+Umbral del ejercicio: 6 W, incluyendo la igualdad.
+En el último punto, A cumple: False; B cumple: True.
+A igual voltaje, duplicar la resistencia reduce corriente y potencia a la mitad.
+Supuestos: resistencias ideales constantes y fuente continua ideal.
+El modelo no incluye calentamiento ni tolerancias; no certifica un montaje real.
+Gráficas y conclusión guardadas en: C:\Users\THINKPAD\Desktop\Cursos 2026\Python para ingenieros\Códigos\Semana 3\Dia 9\resultados
+Resultado: correcto, sin advertencias.
+

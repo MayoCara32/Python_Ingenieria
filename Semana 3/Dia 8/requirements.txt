@@ -1,0 +1,2 @@
+# Versión instalada y utilizada en las verificaciones de esta clase.
+numpy==2.5.3

@@ -1,0 +1,122 @@
+DÍA 7 — CREACIÓN, CONSULTA Y MODIFICACIÓN DE ARCHIVOS CSV
+
+Organización
+Se conserva el patrón de las clases anteriores: numeración consecutiva,
+ejemplo de sintaxis, aplicación con problema y supuestos, e integración final.
+Se usan variables en español, operaciones visibles y comentarios por bloque.
+Los 12 archivos anteriores se revisaron y reorganizaron en 20; la carpeta
+original se conserva y no contiene copias antiguas con numeración conflictiva.
+
+Los impares explican la sintaxis con datos genéricos en StringIO (memoria).
+Los pares resuelven el problema de la planta sobre registro_ingenieria.csv.
+StringIO permite mostrar el resultado de csv sin crear archivos auxiliares.
+Las demostraciones de sintaxis no alteran el CSV de la práctica.
+
+Orden de trabajo
+01_csv_diccionarios_sintaxis.py / 02_archivos_csv_ap.py
+   DictWriter, fieldnames, encabezado, writerow y writerows.
+   Crear cuatro capturas iniciales M01-M04 desde diccionarios.
+
+03_csv_listas_sintaxis.py / 04_csv_listas_ap.py
+   writer, posiciones, separador, comas dentro de una celda.
+   Reconstruir exactamente las cuatro capturas como alternativa desde listas.
+
+05_lectura_csv_sintaxis.py / 06_consulta_csv_ap.py
+   reader, DictReader, next, acceso por índice o clave, recorridos consumidos.
+   Consultar M03 y las etapas sin modificar el archivo.
+
+07_agregar_csv_sintaxis.py / 08_agregar_csv_ap.py
+   Agregar al final, evitar encabezados repetidos y comprobar identificadores.
+   Incorporar M05-M08: se pasa de 4 a 8 registros.
+
+09_actualizar_csv_sintaxis.py / 10_actualizar_csv_ap.py
+   Cambio en memoria frente a persistencia; leer antes de reemplazar.
+   Corregir M02 de 18.5 a 16.2 NTU; reabrir para comprobar el cambio.
+
+11_eliminar_csv_sintaxis.py / 12_eliminar_registro_ap.py
+   Filtrar sin modificar la lista que se está recorriendo.
+   Retirar M08, duplicado confirmado de M04: quedan 7 registros.
+
+13_conversion_sintaxis.py / 14_conversion_ap.py
+   str, int, float, strip, cálculo frente a formato de presentación.
+   Reducción de turbidez M01-M04: 42.20 NTU, equivalente a 93.78 %.
+
+15_validacion_sintaxis.py / 16_validar_registros_ap.py
+   Presencia, estructura, finitud, rangos inclusivos e identificadores repetidos.
+   Clasificar 4 muestras válidas y 3 por revisar sin eliminar las inválidas.
+
+17_manejo_errores_sintaxis.py / 18_manejo_errores_ap.py
+   try, except, else, finally; errores de celda frente a errores de archivo.
+   Continuar tras celdas inválidas y explicar los fallos que impiden leer.
+
+19_integrador_sintaxis.py / 20_integrador_csv_ap.py
+   Reunir el ciclo completo primero en una tabla genérica, después en la planta.
+   El programa 20 funciona de manera autónoma y reinicia la práctica.
+
+Cómo ejecutar
+Desde la carpeta Dia 7:
+    python 01_csv_diccionarios_sintaxis.py
+    python 02_archivos_csv_ap.py
+Después continúa por número hasta el 20.
+
+Para ejecutar solo la práctica completa:
+    python 20_integrador_csv_ap.py
+
+Para comprobar todos los programas sin cambiar el CSV de clase:
+    python pruebas/verificar_dia7.py
+
+Los programas no solicitan entrada por teclado ni requieren paquetes externos.
+Las aplicaciones localizan el CSV junto al propio script, incluso si se
+ejecutan desde otro directorio.
+
+Cambios del archivo durante la clase
+- 02 y 04 reemplazan el CSV: ambos producen el mismo estado inicial.
+- 04 es una alternativa a 02, no agrega una segunda copia de las capturas.
+- 08 agrega; repetirlo inmediatamente no duplica los identificadores.
+- 10 y 12 reescriben después de cargar y revisar la estructura de toda la tabla.
+- 06, 14, 16 y 18 solo leen; todos los impares trabajan en memoria.
+- 20 reinicia y reproduce la secuencia completa; repetirlo da el mismo resultado.
+- No ejecutes 08 después de 12 esperando mantener el estado final:
+  volvería a incorporar M08. Para reiniciar usa 02, 04 o 20.
+
+Progresión del manejo de errores
+Los primeros programas muestran operaciones concretas con sus requisitos.
+16 introduce una captura puntual de ValueError para clasificar todas las filas;
+17 explica las excepciones y 18 amplía el manejo de errores del archivo.
+14 presupone las capturas numéricas originales de M01 y M04. No es el validador
+general: si se alteran a textos inválidos, esa versión básica se detiene.
+strict=True detecta errores de comillas, pero no valida por sí solo el número
+de columnas: por eso también se revisan encabezados y estructura.
+
+Datos y supuestos
+Campos: id_muestra, etapa, ph, turbidez_ntu, oxigeno_mg_l, temperatura_c.
+pH adimensional; turbidez en NTU; oxígeno disuelto en mg/L; temperatura en °C.
+M05: pH "ERROR", no numérico.
+M06: turbidez vacía; se conservan sus seis columnas.
+M07: pH 15.2, fuera del intervalo 0-14 elegido para el ejercicio.
+M08: captura duplicada de M04 confirmada por el enunciado, no inferida solo
+porque sus valores coincidan.
+Se exige pH entre 0 y 14 inclusive, turbidez/oxígeno no negativos y magnitudes
+finitas. No se establece un rango operativo de temperatura. Son reglas del
+ejercicio, no límites normativos ni una certificación de calidad del agua.
+Una turbidez cero puede ser válida; una celda inválida no se reemplaza por cero.
+
+Estado final esperado
+7 registros, en orden M01-M07.
+M02: turbidez 16.2 NTU. M04 permanece. M08 no está.
+M01-M04: válidas. M05-M07: por revisar y conservadas en el archivo.
+Promedio: (45.0 + 16.2 + 5.2 + 2.8) / 4 = 17.30 NTU.
+Es un promedio descriptivo de distintos puntos del proceso; no representa
+la turbidez de salida ni un promedio ponderado por caudal.
+
+Comprobación visual sugerida en clase
+Observa en 09 el contenido antes y después de guardar en memoria.
+Después de 10, abre el CSV y localiza M02; después de 12, busca M08.
+Compara los diagnósticos de 16 con los datos originales de M05-M07.
+Explica por qué excluir una muestra del promedio no equivale a borrar su fila.
+
+Evidencia
+VERIFICACION_DIA7.txt: alcance, resultados y limitaciones de las comprobaciones.
+pruebas/verificar_dia7.py: pruebas repetibles en copias temporales.
+pruebas/salida_flujo_completo.txt: consola de los 20 programas ejecutados
+sobre la carpeta original.

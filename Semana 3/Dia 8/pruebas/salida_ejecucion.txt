@@ -1,0 +1,210 @@
+01_arreglos_sintaxis.py
+Lista: [1, 2, 3, 4]
+Arreglo entero: [1 2 3 4]
+Arreglo decimal: [1. 2. 3. 4.]
+Tipo de objeto: ndarray
+Tipo de elementos: float64
+Dimensiones: 1
+Forma: (4,)
+Elementos: 4
+Tabla:
+ [[1. 2. 3.]
+ [4. 5. 6.]]
+Forma de la tabla: (2, 3)
+Filas con len: 2
+Elementos con size: 6
+
+Codigo de salida: 0
+
+02_arreglos_ap.py
+Fuerzas en N: [   0. 2000. 4000. 6000. 8000.]
+Alargamientos en mm: [0.    0.025 0.05  0.075 0.1  ]
+Número de observaciones: 5
+Forma de cada serie: (5,)
+Tipo numérico de los alargamientos: float64
+
+Codigo de salida: 0
+
+03_secuencias_sintaxis.py
+arange: [0 2 4]
+linspace: [0.   0.25 0.5  0.75 1.  ]
+Sin extremo final: [0.   0.25 0.5  0.75]
+Ceros: [0. 0. 0. 0.]
+Unos: [1. 1. 1. 1.]
+Tabla de ceros:
+ [[0. 0. 0.]
+ [0. 0. 0.]]
+
+Codigo de salida: 0
+
+04_secuencias_ap.py
+Inicio de cada escalón en s: [ 0. 10. 20. 30. 40.]
+Fuerzas objetivo en N: [   0. 2000. 4000. 6000. 8000.]
+Arreglo inicial de trabajo en mm: [0. 0. 0. 0. 0.]
+Incremento entre escalones: 2000 N
+
+Codigo de salida: 0
+
+05_seleccion_sintaxis.py
+Primero: 10.0
+Último: 60.0
+Del índice 1 al 3: [20. 30. 40.]
+Primeros tres: [10. 20. 30.]
+Desde el cuarto: [40. 50. 60.]
+Cada dos: [10. 30. 50.]
+Elemento fila 1, columna 0: 2.0
+Segunda fila: [ 2. 20.]
+Segunda columna: [10. 20. 30.]
+Dos primeras filas:
+ [[ 1. 10.]
+ [ 2. 20.]]
+Intervalo vacío: []
+
+Codigo de salida: 0
+
+06_seleccion_ap.py
+Fuerza por observación en N: [   0. 2000. 4000. 6000. 8000.]
+Alargamiento por observación en mm: [0.    0.025 0.05  0.075 0.1  ]
+Tramo central [N, mm]:
+ [[2.0e+03 2.5e-02]
+ [4.0e+03 5.0e-02]
+ [6.0e+03 7.5e-02]]
+Último alargamiento: 0.100 mm
+
+Codigo de salida: 0
+
+07_copias_sintaxis.py
+Original tras modificar alias y vista: [11. 99. 30. 40.]
+Copia tomada antes del cambio: [20. 30.]
+Copia modificada: [-5. 30.]
+Original conservado: [11. 99. 30. 40.]
+La vista comparte memoria: True
+La copia comparte memoria: False
+
+Codigo de salida: 0
+
+08_copias_ap.py
+Lectura cruda en mm: [0.01  0.035 0.06  0.085 0.11 ]
+Alargamiento corregido en mm: [0.    0.025 0.05  0.075 0.1  ]
+Comparten memoria: False
+
+Codigo de salida: 0
+
+09_operaciones_sintaxis.py
+Suma: [3. 6. 9.]
+Resta: [1. 2. 3.]
+Producto por posición: [ 2.  8. 18.]
+Cociente por posición: [2. 2. 2.]
+Cuadrados: [ 4. 16. 36.]
+Cada dato más 10: [12. 14. 16.]
+Cada dato por 0.5: [1. 2. 3.]
+Lista por 2: [2, 4, 6, 2, 4, 6]
+Arreglo por 2: [ 4.  8. 12.]
+
+Codigo de salida: 0
+
+10_operaciones_ap.py
+Área inicial: 40.0 mm²
+Esfuerzos en MPa: [  0.  50. 100. 150. 200.]
+Deformaciones: [0.      0.00025 0.0005  0.00075 0.001  ]
+Deformaciones en %: [0.    0.025 0.05  0.075 0.1  ]
+
+Codigo de salida: 0
+
+11_funciones_numericas_sintaxis.py
+Valores absolutos: [3.  1.5 0.  2.5]
+Raíces: [0. 1. 2. 3.]
+Senos: [0.0000000e+00 1.0000000e+00 1.2246468e-16]
+Original: [1.23456 2.34567]
+Redondeado: [1.23 2.35]
+
+Codigo de salida: 0
+
+12_funciones_numericas_ap.py
+Magnitud de la fuerza en N: [ 500.  800.  500. 1000.]
+Magnitud de la componente x en N: [300.   0. 500. 600.]
+
+Codigo de salida: 0
+
+13_mascaras_sintaxis.py
+Valores finitos: [ True  True  True  True  True False False]
+Máscara final: [False  True  True  True False False False]
+Valores seleccionados: [0. 3. 6.]
+Cantidad aceptada: 3
+Alguno aceptado: True
+Todos aceptados: False
+Valores excluidos: [-2. 10. nan inf]
+
+Codigo de salida: 0
+
+14_mascaras_ap.py
+Observaciones válidas: [1 2 3 4 5]
+Observaciones por revisar: [6 7 8]
+Fuerzas válidas en N: [   0. 2000. 4000. 6000. 8000.]
+Alargamientos válidos en mm: [0.    0.025 0.05  0.075 0.1  ]
+Cantidad válida: 5
+
+Codigo de salida: 0
+
+15_estadisticos_sintaxis.py
+Cantidad: 4
+Suma: 16.0
+Mínimo: 2.0
+Máximo: 6.0
+Media: 4.0
+Mediana: 4.0
+Amplitud: 4.0
+Desviación con N: 1.4142135623730951
+Desviación con N-1: 1.632993161855452
+Media de cada columna: [ 4. 20.]
+Media de cada fila: [ 6. 12. 18.]
+
+Codigo de salida: 0
+
+16_estadisticos_ap.py
+Esfuerzos máximos observados en MPa: [197.5 200.  202.5 200.  200. ]
+Media: 200.00 MPa; mediana: 200.00 MPa
+Mínimo: 197.50 MPa; máximo: 202.50 MPa
+Amplitud: 5.00 MPa
+Desviación del conjunto (N): 1.5811 MPa
+Desviación muestral (N-1): 1.7678 MPa
+
+Codigo de salida: 0
+
+17_integrador_sintaxis.py
+Índices seleccionados: [0 1 4]
+Valores transformados: [3. 5. 7.]
+cantidad : 3
+media : 5.0
+minimo : 3.0
+maximo : 7.0
+desviacion : 1.632993161855452
+Originales conservados: [ 1.  2. nan -1.  3. inf]
+
+Codigo de salida: 0
+
+18_integrador_traccion_ap.py
+Área inicial: 40.0 mm²
+Observaciones recibidas: 8
+Observaciones válidas: 5
+Observaciones por revisar: 3
+Identificadores por revisar: [6 7 8]
+ID | esfuerzo [MPa] | deformación [-]
+ 1 |           0.00 | 0.000000
+ 2 |          50.00 | 0.000250
+ 3 |         100.00 | 0.000500
+ 4 |         150.00 | 0.000750
+ 5 |         200.00 | 0.001000
+Esfuerzo medio: 100.00 MPa
+Mediana: 100.00 MPa
+Esfuerzo mínimo: 0.00 MPa
+Esfuerzo máximo: 200.00 MPa
+Desviación del conjunto: 70.7107 MPa
+IDs con esfuerzo >= 150 MPa: [4 5]
+IDs utilizados para el módulo: [2 3 4 5]
+Módulos aparentes por observación en GPa: [200. 200. 200. 200.]
+Módulo aparente medio: 200.00 GPa
+La media y desviación describen esta rampa de carga.
+
+Codigo de salida: 0
+

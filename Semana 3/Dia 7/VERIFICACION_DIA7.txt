@@ -1,0 +1,94 @@
+VERIFICACIÓN DEL DÍA 7
+Fecha: 10 de diciembre de 2026 (America/Mexico_City).
+Entorno: Windows; Python 3.14.7; biblioteca estándar.
+
+REVISIÓN Y CAMBIOS
+Se examinaron 18 programas de referencia de las semanas 1 y 2:
+if y aplicación; for y aplicación; integrador de caudal; listas y aplicación;
+diccionarios y aplicación; continue y aplicación; funciones y aplicación;
+parámetros y aplicación; return y aplicación; integrador del Día 6.
+Se revisaron los 12 programas originales del Día 7 y su CSV existente.
+Las clases anteriores se usaron como referencia y no se editaron.
+
+Se conservaron el formato de pares, numeración de dos dígitos, nombres en
+español, problemas con supuestos y comentarios útiles por bloque.
+El Día 7 quedó con 20 programas: 10 pares, incluido el integrador.
+La explicación genérica usa memoria; las aplicaciones usan el mismo CSV.
+Se corrigió la creación por listas para que sea alternativa a diccionarios,
+se separó agregar, se añadió sintaxis de eliminar, se separó conversión de
+manejo de errores y se añadieron comentarios y comprobaciones antes de mutar.
+
+COMPILACIÓN
+Resultado: correcta para los 20 programas numerados y el verificador (21 .py).
+Método: py_compile.compile(..., doraise=True) con .pyc en carpeta temporal.
+No hubo errores de sintaxis. No se dejaron cachés de compilación en la clase.
+
+PRUEBAS AUTOMATIZADAS
+Comando desde la raíz del proyecto:
+    python "Semana 3/Dia 7/pruebas/verificar_dia7.py"
+
+Resultado observado:
+    Ran 11 tests in 16.899s
+    OK
+
+Los 11 métodos incluyen subcasos; no equivalen únicamente a 11 ejecuciones:
+1. Numeración 01-20 sin huecos, pares de nombres y compilación de 21 .py.
+2. Diez ejemplos de sintaxis autónomos sin crear ni requerir CSV.
+3. Flujo 01-20 y contenido por etapa; 02 y 04 idénticos; consulta de M03;
+   conteos 4 -> 8 -> 8 -> 7; corrección de M02; reducción 93.78 %;
+   validación 4/3; integrador igual al flujo secuencial.
+   Se verifica que sintaxis y consultas no cambien el CSV.
+4. Repetición de agregar, actualizar y eliminar sin duplicar ni alterar
+   indebidamente el contenido.
+5. Integrador autónomo sin CSV previo y repetición con resultado idéntico.
+6. Agregar/actualizar/eliminar rechazan archivo vacío, encabezado incorrecto
+   o duplicado, filas cortas/largas, identificadores vacíos/repetidos y
+   comillas sin cerrar, sin modificar los bytes de entrada.
+   Actualización sin objetivo: se rechaza sin cambios.
+   Eliminación sin objetivo: termina sin cambios.
+7. Archivo ausente en 06, 08, 10, 12, 14, 16 y 18: salida de error explicativa
+   sin crear silenciosamente una tabla nueva.
+8. Validadores 16, 18 y 20: campos ausentes, None, vacíos y espacios; datos
+   no numéricos; NaN e infinitos en todas las magnitudes; pH fuera del rango;
+   turbidez/oxígeno negativos; aceptación de pH 0 y 14, turbidez/oxígeno cero.
+   La temperatura negativa finita se acepta conforme a la regla documentada.
+9. Programa 18: encabezado incorrecto, archivo vacío, UTF-8 inválido y
+   comillas sin cerrar con error controlado, sin traceback ni resumen parcial.
+   PermissionError y OSError se probaron mediante simulación de Path.open.
+10. Continuación después de filas inválidas y repetidas hasta una fila válida
+    posterior; tabla sin registros; todos los registros inválidos;
+    resumen sin división entre cero y promedio final comprobado.
+11. Preservación de acentos, comas y comillas dentro de una celda; incorporación
+    correcta cuando el archivo previo no termina con un salto de línea.
+
+Las ejecuciones de prueba se realizan por ruta absoluta, desde otro directorio,
+en copias temporales. Se comprueba que solo exista un CSV dentro de esa práctica
+temporal y que no se escriba nada en el directorio de trabajo externo.
+
+EJECUCIÓN REAL EN LA CARPETA SOLICITADA
+Se ejecutaron los 20 scripts en orden, desde la raíz del proyecto.
+Resultado: 20/20 terminaron con código de salida 0.
+La consola completa está en pruebas/salida_flujo_completo.txt.
+Después de ejecutar se reabrió el CSV real y se verificaron sus campos y datos.
+
+ESTADO FINAL GUARDADO
+Encabezado único de seis columnas:
+id_muestra,etapa,ph,turbidez_ntu,oxigeno_mg_l,temperatura_c
+Registros: 7, en orden M01-M07.
+M02: 16.2 NTU; M04 conservada; M08 eliminada.
+M05 conserva "ERROR"; M06 conserva la turbidez vacía; M07 conserva pH 15.2.
+Validación: 4 válidas, 3 por revisar.
+Promedio de turbidez de las válidas: 17.30 NTU.
+Reducción entrada-salida: 42.20 NTU, 93.78 %.
+El flujo secuencial y el integrador producen exactamente la misma tabla.
+
+ALCANCE Y PENDIENTES
+No quedan fallos ni verificaciones pendientes de compilación, ejecución de
+los 20 programas, flujo completo o estado final solicitado.
+Permisos y errores genéricos del sistema se probaron por simulación; no se
+forzaron bloqueos reales de Windows, fallas de disco ni cortes de energía.
+No se probó la apertura manual desde VS Code ni desde Excel.
+La reescritura con "w" es intencionalmente didáctica: no ofrece transacciones
+ni protección frente a escrituras concurrentes o interrupciones físicas.
+Las pruebas corresponden a Python 3.14.7 en este equipo; no se afirma haber
+probado otras versiones o sistemas operativos.

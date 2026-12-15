@@ -1,0 +1,87 @@
+VERIFICACIÓN DEL DÍA 9
+Fecha: 13 de diciembre de 2026 (America/Mexico_City).
+Entorno: Windows, Python 3.14.7, NumPy 2.5.3, Matplotlib 3.11.2.
+Carpeta: Semana 3/Dia 9.
+
+DESARROLLO
+18 programas en nueve pares de sintaxis y aplicación.
+Temas alineados con la sesión 9: gráficas con ejes, unidades, títulos y leyendas;
+dos escenarios; assert, tolerancias y casos límite; conclusión sustentada.
+Incluye guía, reto, requisitos y pruebas repetibles.
+El contexto es la comparación de resistencias ideales de 12 y 24 ohmios.
+
+COMPILACIÓN
+19 archivos .py compilados mediante py_compile:
+18 programas de clase y pruebas/verificar_dia9.py.
+Resultado: todos correctos. Los .pyc se generaron en una carpeta temporal.
+
+EJECUCIÓN Y RENDERIZADO
+Se ejecutaron las 18 lecciones completas mediante runpy, con __name__=__main__.
+Se utilizó Matplotlib Agg y se sustituyó plt.show por el renderizado de la
+figura, conservando los cálculos, comprobaciones y exportaciones del script.
+Resultado: 18/18 correctos, sin advertencias; ninguna figura quedó abierta.
+Las advertencias se trataron como errores y NumPy usó errstate(all="raise").
+La salida está en pruebas/salida_ejecucion.txt.
+Las rutas de los scripts eran absolutas y se ejecutaron desde la raíz del
+proyecto, distinta de su carpeta; las exportaciones quedaron junto a la clase.
+
+12 lecciones generan figura: 01-10, 17 y 18.
+Se conservaron sus PNG de revisión en pruebas/vistas.
+Se revisó visualmente el conjunto en pruebas/revision_graficas.png y la figura
+final a mayor tamaño. Se comprobaron legibilidad, unidades, títulos, leyendas,
+curvas, distinción de escenarios y ausencia de recortes importantes de texto.
+
+EXPORTACIONES DE LAS LECCIONES
+Cuatro PNG: 09, 10, 17 y 18.
+Tres SVG: 09, 10 y 18.
+Una conclusión: resultados/18_conclusion.txt.
+Los PNG se abrieron y verificaron como imágenes no vacías.
+Los SVG se analizaron como XML vectorial con trazos; su apertura en una
+aplicación gráfica externa no se probó.
+Las exportaciones finales se encuentran en resultados/.
+
+PRUEBAS AUTOMATIZADAS
+Comando:
+    python "Semana 3/Dia 9/pruebas/verificar_dia9.py"
+Resultado observado:
+    Ran 12 tests in 27.954s
+    OK
+
+Las pruebas se realizan en copias temporales y contienen varios subcasos:
+1. Numeración 01-18, pares y compilación de los 19 .py.
+2. Ejecución de todas las lecciones y renderizado de las 12 figuras.
+3. Presencia de títulos, unidades y leyendas en todos los paneles.
+4. Valores realmente graficados, estilos distintos y línea de umbral de 6 W.
+5. Distinción entre modelo y capturas simuladas; diferencias numéricas.
+6. Cantidad y lectura de PNG; dimensiones, contenido y validez XML de SVG.
+7. Valores manuales del modelo escalar/vectorial, un escenario adicional y
+   preservación de los voltajes originales.
+8. Fronteras 5.9, 6.0 y 6.1 W; potencias vacías, negativas, no finitas o
+   bidimensionales; límites no positivos o no finitos.
+9. Voltajes vacíos, negativos, NaN, infinitos, escalares, bidimensionales o
+   desordenados; resistencia cero, negativa, NaN o infinita; voltaje cero válido.
+10. Se alteró deliberadamente una COPIA TEMPORAL del cálculo de potencia:
+    assert detectó el resultado incorrecto con AssertionError.
+11. Un proceso Python con -O mantuvo el rechazo de resistencia cero mediante
+    if/raise, aunque ese modo elimine las comprobaciones con assert.
+12. Coherencia de la conclusión guardada y manejo de una referencia de potencia
+    cero sin intentar calcular un porcentaje con denominador nulo.
+
+RESULTADO DEL INTEGRADOR
+A 12 V:
+- R=12 Ω: corriente 1 A, potencia 12 W.
+- R=24 Ω: corriente 0.5 A, potencia 6 W.
+- Reducción de potencia de B respecto de A: 50 %.
+- Umbral didáctico 6 W, inclusivo: A no cumple; B sí cumple.
+La conclusión incluye condiciones, supuestos y limitaciones del modelo.
+La gráfica contiene dos paneles, uno en A y otro en W, ambos frente a V.
+
+ALCANCE Y LIMITACIONES
+No quedan fallos pendientes en compilación, cálculo, pruebas o renderizado.
+La interacción nativa de plt.show no se probó manualmente en VS Code/Tk;
+su apertura y cierre de ventanas queda sin verificar.
+Agg permite verificar imágenes y exportaciones, pero no reemplaza esa prueba
+de interacción. Los scripts conservan plt.show para su ejecución normal.
+No se probaron otras versiones ni sistemas operativos.
+El fallo intencional capturado en 11 es parte de la explicación de assert.
+El modelo es didáctico; no se validó contra mediciones ni componentes reales.

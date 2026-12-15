@@ -1,0 +1,10 @@
+Comparación de dos escenarios óhmicos ideales
+A 12.00 V:
+- R=12 Ω: 1.00 A y 12.00 W.
+- R=24 Ω: 0.50 A y 6.00 W.
+Reducción de potencia de B respecto de A: 50.00 %.
+Umbral del ejercicio: 6 W, incluyendo la igualdad.
+En el último punto, A cumple: False; B cumple: True.
+A igual voltaje, duplicar la resistencia reduce corriente y potencia a la mitad.
+Supuestos: resistencias ideales constantes y fuente continua ideal.
+El modelo no incluye calentamiento ni tolerancias; no certifica un montaje real.

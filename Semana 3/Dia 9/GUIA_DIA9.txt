@@ -1,0 +1,155 @@
+DÍA 9 — GRÁFICAS CON MATPLOTLIB Y VERIFICACIÓN DE RESULTADOS
+
+Alineación con la planeación
+La sesión 9 establece gráficas con Matplotlib, ejes, unidades, título y leyenda,
+pruebas con assert y casos límite. La evidencia prevista consiste en comparar
+dos escenarios y redactar una conclusión sustentada.
+Se retoman arreglos, selección y operaciones de NumPy del Día 8.
+El contexto cambia a un modelo eléctrico sencillo para concentrar el trabajo
+en la comunicación gráfica y la comprobación de resultados.
+
+Formato
+18 programas numerados en nueve pares:
+- Impares: sintaxis con datos genéricos y comentarios explicativos.
+- Pares: problema de ingeniería, unidades, supuestos y resultados esperados.
+Cada programa incluye sus datos y se puede ejecutar independientemente.
+Los códigos anteriores y el CSV del Día 7 no se utilizan ni se modifican.
+
+Temas
+01_figura_ejes_sintaxis.py / 02_figura_ejes_ap.py
+   Figure, Axes, subplots, plot, show y close.
+   Primera curva corriente-voltaje de una resistencia ideal.
+
+03_rotulos_estilos_sintaxis.py / 04_rotulos_estilos_ap.py
+   Títulos, unidades, legend, colores, marcadores, trazos, rejilla y límites.
+   Comparación de corrientes para 12 y 24 ohmios.
+
+05_lineas_puntos_sintaxis.py / 06_lineas_puntos_ap.py
+   Línea de modelo frente a puntos discretos con scatter.
+   Curva de potencia y capturas simuladas identificadas como tales.
+
+07_subgraficas_sintaxis.py / 08_subgraficas_ap.py
+   Dos paneles, eje horizontal compartido, títulos de panel y título general.
+   Corriente y potencia en paneles separados con sus respectivas unidades.
+
+09_exportar_sintaxis.py / 10_exportar_ap.py
+   Guardar PNG y SVG mediante savefig; ruta, tamaño y resolución.
+   Preparar una figura de potencia para un informe.
+
+11_assert_sintaxis.py / 12_assert_ap.py
+   Comprobaciones exactas y mensajes de AssertionError.
+   Contrastar corriente y potencia con resultados manuales.
+
+13_tolerancias_sintaxis.py / 14_tolerancias_ap.py
+   isclose, allclose, tolerancias explícitas y comprobación de formas.
+   Verificar cinco corrientes y cinco potencias calculadas.
+
+15_casos_limite_sintaxis.py / 16_casos_limite_ap.py
+   Casos habituales, cero, fronteras inclusivas y entradas inválidas.
+   Clasificar potencias alrededor del umbral didáctico de 6 W.
+
+17_integrador_sintaxis.py / 18_integrador_resistencias_ap.py
+   Verificar, graficar, exportar y concluir.
+   Comparar dos escenarios óhmicos y producir la evidencia completa.
+
+Distribución sugerida de 90 minutos
+01-02: 8 min; 03-04: 10 min; 05-06: 8 min; 07-08: 10 min; 09-10: 8 min.
+11-12: 10 min; 13-14: 10 min; 15-16: 10 min; 17-18: 16 min.
+La comparación de paneles y exportación puede continuarse como práctica
+si el grupo necesita más tiempo para las tolerancias numéricas.
+
+Entorno y ejecución
+Verificado: Python 3.14.7, NumPy 2.5.3 y Matplotlib 3.11.2 en Windows.
+Ambas bibliotecas ya estaban instaladas.
+Desde la carpeta Dia 9:
+    python 01_figura_ejes_sintaxis.py
+    python 02_figura_ejes_ap.py
+    python 18_integrador_resistencias_ap.py
+En otro entorno que no tenga las dependencias:
+    python -m pip install -r requirements.txt
+Para repetir las pruebas sin abrir ventanas:
+    python pruebas/verificar_dia9.py
+
+Al ejecutar normalmente, los programas gráficos llaman a plt.show().
+Cierra la ventana de la figura para que el script termine y puedas continuar.
+Los programas 11-16 solo trabajan en consola.
+Las rutas de exportación son relativas al script, no a la terminal.
+No es necesario ejecutar los ejemplos en un proceso compartido ni instalar pandas.
+
+Salidas de la clase
+09 guarda resultados/09_ejemplo.png y .svg.
+10 guarda resultados/10_potencia.png y .svg.
+17 guarda resultados/17_integrador_sintaxis.png.
+18 guarda:
+    resultados/18_comparacion_resistencias.png
+    resultados/18_comparacion_resistencias.svg
+    resultados/18_conclusion.txt
+Al repetir estos programas se reemplazan sus salidas del mismo nombre.
+Los primeros ejemplos gráficos enseñan show; sus PNG de revisión se encuentran
+en pruebas/vistas, generados durante la comprobación docente.
+
+Modelo de ingeniería
+Una fuente continua ideal aplica voltajes entre 0 y 12 V a cada resistencia,
+por separado. Se comparan R_A=12 Ω y R_B=24 Ω, consideradas constantes.
+Corriente: I=V/R, en amperios.
+Potencia disipada: P=V*I=V²/R, en watts.
+
+A 12 V:
+- Escenario A: 1 A y 12 W.
+- Escenario B: 0.5 A y 6 W.
+- Reducción de potencia de B respecto de A: (12-6)/12*100=50 %.
+
+Para practicar la selección se propone un umbral de 6 W, con igualdad incluida.
+A 12 V el escenario A lo supera y el B coincide exactamente con él.
+No es la potencia nominal de un componente ni establece la seguridad de un
+montaje real. El modelo omite calentamiento, tolerancias y comportamiento de
+una fuente real. Las curvas del integrador son calculadas, no medidas.
+
+Buenas prácticas trabajadas
+Cada eje indica la magnitud y la unidad. Las series usan leyendas y trazos
+diferentes. Corriente y potencia se colocan en paneles distintos porque sus
+unidades y escalas difieren. Las líneas unen puntos en el orden recibido.
+La figura se guarda antes de mostrarla; después se cierra para liberar recursos.
+La conclusión menciona la condición comparada, sus resultados y los supuestos.
+
+Verificación frente a validación
+assert revisa una propiedad esperada del código y puede desaparecer con -O.
+Por eso las entradas inválidas se rechazan con if/raise ValueError.
+Ejecuta la clase SIN -O para que las comprobaciones con assert estén activas.
+El fallo de 11 es intencional y se captura únicamente como demostración.
+Los fallos inesperados de las pruebas se dejan propagarse.
+
+Una comparación decimal no siempre debe usar ==. Se especifican tolerancias
+de cálculo y se compara shape antes de allclose. Las tolerancias de los ejemplos
+no representan incertidumbre de un sensor ni deben ampliarse para ocultar errores.
+Se prueba debajo, en y encima de 6 W; también cero, vacío, NaN, infinito,
+resistencia no positiva y voltajes desordenados.
+
+Reto diario sugerido
+Compara resistencias ideales de 10 y 20 Ω con voltajes de 0 a 10 V.
+Grafica corriente y potencia en dos paneles, con unidades, títulos y leyendas.
+Usa un umbral didáctico de 5 W con igualdad incluida.
+Comprueba referencias manuales mediante assert, una comparación con tolerancia
+y al menos tres casos límite. Exporta PNG y redacta una conclusión breve que
+indique el escenario comparado, la diferencia numérica y un límite del modelo.
+Recursos: Python, NumPy y Matplotlib; no se requieren datos externos.
+Evidencia: .py, PNG y conclusión.
+Referencia docente a 10 V: 1 A/10 W frente a 0.5 A/5 W; reducción 50 %.
+
+Conexión con la Semana 4
+El alumnado ya puede proponer un modelo, organizar datos, calcular magnitudes,
+verificar resultados y presentar evidencia gráfica con una conclusión.
+En el Día 10 deberá acotar su propio problema, requisitos y casos de prueba.
+
+Fuentes
+Planeación local: curso python para ing/Planeacion-del-curso.md, sesión 9.
+https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.show.html
+https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.savefig.html
+https://matplotlib.org/stable/tutorials/intermediate/constrainedlayout_guide.html
+https://docs.python.org/3/reference/simple_stmts.html#the-assert-statement
+
+Evidencia
+VERIFICACION_DIA9.txt detalla alcance, resultados y limitaciones.
+pruebas/salida_ejecucion.txt registra la ejecución de las 18 lecciones.
+pruebas/resultado_pruebas.txt conserva el resultado automatizado.
+pruebas/revision_graficas.png reúne las 12 figuras revisadas visualmente.

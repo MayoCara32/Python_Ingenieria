@@ -1,0 +1,78 @@
+VERIFICACIÓN DEL DÍA 8
+Fecha: 10 de diciembre de 2026 (America/Mexico_City).
+Carpeta: Semana 3/Dia 8.
+Entorno observado: Windows, Python 3.14.7, NumPy 2.5.3.
+
+DESARROLLO
+18 programas de clase, numerados del 01 al 18, en nueve pares.
+Se consultó la planeación de la sesión 8 y la memoria del curso.
+Se respetó el formato del Día 7: sintaxis genérica separada de aplicación.
+Se incluyeron comentarios, unidades, supuestos y resultados de referencia.
+Se añadió un integrador de tracción, guía, dependencia y pruebas reproducibles.
+
+COMPILACIÓN
+19 archivos .py compilados correctamente mediante py_compile:
+18 programas numerados y pruebas/verificar_dia8.py.
+Los .pyc se generaron en un directorio temporal que se eliminó al terminar.
+
+EJECUCIÓN INDIVIDUAL
+Se ejecutaron los 18 scripts por ruta absoluta desde la raíz del proyecto.
+Se utilizó Python con -B y -W error: cualquier advertencia se trata como error.
+Resultado: 18/18 códigos de salida 0 y ninguna advertencia.
+La salida completa se guardó en pruebas/salida_ejecucion.txt.
+No se requieren entrada de teclado, CSV ni datos externos para estas prácticas.
+
+PRUEBAS FUNCIONALES
+Comando:
+    python "Semana 3/Dia 8/pruebas/verificar_dia8.py"
+Resultado:
+    Ran 11 tests in 0.699s
+    OK
+
+Cada prueba contiene varias comprobaciones o subcasos:
+1. Numeración, pares y compilación de los 19 archivos Python.
+2. Ejecución de las 18 lecciones y salidas del integrador.
+3. Tipos, formas, tamaños, secuencias y selección del tramo central.
+4. Vistas y copias; conservación de lecturas crudas tras corregir el sensor.
+5. Operaciones por posición, esfuerzos, deformaciones, porcentajes y fuerzas
+   resultantes frente a valores numéricos de referencia.
+6. Máscaras con fronteras incluidas; misma selección para ambas magnitudes;
+   rechazo de parejas no finitas o negativas sin desalinear los datos.
+7. Estadísticos comparados con statistics de la biblioteca estándar, ejes de
+   reducción e integrador genérico con selección vacía.
+8. Integrador de tracción: datos originales conservados, repetibilidad,
+   esfuerzos, módulo aparente y frontera del umbral de 150 MPa.
+9. Series vacías, todas inválidas, observación única cero y alargamiento cero;
+   ausencia de división entre cero y de resúmenes de selecciones vacías.
+10. Series de formas incompatibles, dos dimensiones y escalares; ancho,
+    espesor y longitud cero, negativos, NaN o infinitos.
+11. Segundo escenario de geometría y cargas, contrastado con cálculo manual.
+
+Durante la carga y ejecución de las lecciones se configuraron advertencias
+como errores y np.errstate(all="raise"). Los casos de la función del integrador
+también se probaron con esa configuración estricta.
+
+RESULTADOS PRINCIPALES
+Integrador:
+- 8 observaciones recibidas; 5 válidas y 3 por revisar.
+- Área inicial: 40 mm².
+- Esfuerzos válidos: 0, 50, 100, 150, 200 MPa.
+- Deformación máxima: 0.001, equivalente a 0.1 %.
+- Esfuerzo medio y mediana: 100 MPa; máximo: 200 MPa.
+- Desviación descriptiva (N): 70.7107 MPa.
+- IDs con esfuerzo >= 150 MPa: 4 y 5.
+- Módulo aparente de las cuatro parejas positivas: 200 GPa.
+
+Programa 16, ensayos independientes:
+- Media y mediana: 200 MPa.
+- Mínimo: 197.5 MPa; máximo: 202.5 MPa; amplitud: 5 MPa.
+- Desviación con N: 1.5811 MPa; con N-1: 1.7678 MPa.
+
+ALCANCE
+No quedan pendientes de compilación o funcionamiento en el entorno probado.
+No se verificaron otras versiones de Python/NumPy ni otros sistemas operativos.
+No se realizó una prueba manual de la interfaz de VS Code.
+Se utilizan datos didácticos y no se valida un modelo contra un ensayo real.
+Las comprobaciones cubren los datos incluidos y los casos límite enumerados;
+no constituyen una validación universal para cualquier magnitud numérica.
+El CSV del Día 7 permanece intacto; estos scripts no lo leen ni lo modifican.

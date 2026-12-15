@@ -1,0 +1,222 @@
+Python 3.14.7
+Ejecución real desde la raíz del proyecto; scripts situados en Dia 7.
+
+01_csv_diccionarios_sintaxis.py
+codigo,nombre,cantidad
+
+A01,"Carpeta, azul",3
+
+A02,Cuaderno,5
+
+A03,Lápiz,2
+
+Código de salida: 0
+
+02_archivos_csv_ap.py
+registro_ingenieria.csv: 4 muestras guardadas desde diccionarios.
+Estado esperado: M01 a M04; turbidez de M02 = 18.5 NTU.
+
+Código de salida: 0
+
+03_csv_listas_sintaxis.py
+codigo,nombre,cantidad
+
+A01,"Carpeta, azul",3
+
+A02,Cuaderno,5
+
+A03,Lápiz,2
+
+Código de salida: 0
+
+04_csv_listas_ap.py
+registro_ingenieria.csv: 4 muestras guardadas desde listas.
+Estado esperado: exactamente la misma tabla que produce el programa 02.
+
+Código de salida: 0
+
+05_lectura_csv_sintaxis.py
+Encabezado: ['codigo', 'nombre', 'cantidad']
+Por posición: A01 Carpeta, azul 3
+Tipo leído: str
+Por posición: A02 Cuaderno 5
+Tipo leído: str
+Nombres de campos: ['codigo', 'nombre', 'cantidad']
+Por nombre: A01 3
+Por nombre: A02 5
+
+Código de salida: 0
+
+06_consulta_csv_ap.py
+M01: Entrada
+M02: Sedimentador
+M03: Filtro
+  Turbidez del filtro: 5.2 NTU
+  Oxígeno disuelto: 6.1 mg/L
+M04: Salida
+Registros consultados: 4.
+
+Código de salida: 0
+
+07_agregar_csv_sintaxis.py
+codigo,cantidad
+A01,3
+A02,5
+
+A03,2
+
+
+Filas agregadas: 2
+
+Código de salida: 0
+
+08_agregar_csv_ap.py
+Muestras agregadas: 4.
+Total de muestras: 8.
+
+Código de salida: 0
+
+09_actualizar_csv_sintaxis.py
+Contenido antes de guardar:
+codigo,cantidad
+A01,3
+A02,5
+
+Contenido después de guardar:
+codigo,cantidad
+
+A01,3
+
+A02,8
+
+Código de salida: 0
+
+10_actualizar_csv_ap.py
+M02: 18.5 -> 16.2 NTU guardados.
+Se conservaron 8 muestras.
+
+Código de salida: 0
+
+11_eliminar_csv_sintaxis.py
+Filas eliminadas: 1
+codigo,cantidad
+
+A01,3
+
+A03,2
+
+Código de salida: 0
+
+12_eliminar_registro_ap.py
+Muestras eliminadas: 1. Quedan 7 registros.
+Identificadores conservados: ['M01', 'M02', 'M03', 'M04', 'M05', 'M06', 'M07']
+
+Código de salida: 0
+
+13_conversion_sintaxis.py
+A01 int float
+Subtotal: 37.50
+A02 int float
+Subtotal: 16.00
+Sin convertir: 32
+Con conversión: 5
+Número a texto: 12.5
+
+Código de salida: 0
+
+14_conversion_ap.py
+Turbidez de entrada: 45.00 NTU
+Turbidez de salida: 2.80 NTU
+Reducción: 42.20 NTU (93.78 %)
+
+Código de salida: 0
+
+15_validacion_sintaxis.py
+None -> faltante
+0.0 -> válido
+5.0 -> válido
+10.0 -> válido
+-1.0 -> fuera de rango
+11.0 -> fuera de rango
+nan -> no finito
+inf -> no finito
+A01 estructura completa: True
+A02 estructura completa: False
+A03 estructura completa: False
+A04 estructura completa: False
+
+Código de salida: 0
+
+16_validar_registros_ap.py
+M01: válida
+M02: válida
+M03: válida
+M04: válida
+M05: dato no numérico (ph)
+M06: incompleta (turbidez_ntu)
+M07: fuera del intervalo del ejercicio (pH)
+Muestras válidas: 4. Muestras por revisar: 3.
+
+Código de salida: 0
+
+17_manejo_errores_sintaxis.py
+'ERROR': no se puede convertir; continuamos con el siguiente.
+'': no se puede convertir; continuamos con el siguiente.
+'nan': convertido, pero no finito.
+'inf': convertido, pero no finito.
+Promedio de valores aceptados: 7.25
+Formato CSV incorrecto: unexpected end of data
+Archivo en memoria cerrado: True
+
+Código de salida: 0
+
+18_manejo_errores_ap.py
+ACEPTADA M01: 45.00 NTU
+ACEPTADA M02: 16.20 NTU
+ACEPTADA M03: 5.20 NTU
+ACEPTADA M04: 2.80 NTU
+REVISAR M05: dato no numérico (ph)
+REVISAR M06: incompleta (turbidez_ntu)
+REVISAR M07: fuera del intervalo del ejercicio (pH)
+Muestras válidas: 4. Muestras por revisar: 3.
+
+Código de salida: 0
+
+19_integrador_sintaxis.py
+Primer código: A01
+A03 requiere revisión
+Promedio válido: 5.50
+Tabla final:
+codigo,valor
+
+A01,3
+
+A02,8
+
+A03,ERROR
+
+Código de salida: 0
+
+20_integrador_csv_ap.py
+1. Creación desde diccionarios: 4 muestras.
+2. Alternativa desde listas: misma tabla comprobada.
+3. Consulta M03: 5.2 NTU.
+4. Muestras agregadas: 4.
+5. M02: 18.5 -> 16.2 NTU.
+6. M08 eliminada por duplicar M04: 1.
+M01: válida
+M02: válida
+M03: válida
+M04: válida
+M05: dato no numérico (ph)
+M06: incompleta (turbidez_ntu)
+M07: fuera del intervalo del ejercicio (pH)
+Registros finales: 7.
+Muestras válidas: 4.
+Muestras por revisar: 3.
+Turbidez promedio de las muestras válidas: 17.30 NTU.
+
+Código de salida: 0
+
+COMPROBACIÓN FINAL: encabezado correcto, M01-M07, M02=16.2, M08 ausente.
+M05-M07 conservan sus errores didácticos. Promedio de M01-M04: 17.30 NTU.

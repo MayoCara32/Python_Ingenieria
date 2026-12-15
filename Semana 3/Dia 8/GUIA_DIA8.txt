@@ -1,0 +1,144 @@
+DÍA 8 — ARREGLOS DE NUMPY Y CÁLCULO CON SERIES DE OBSERVACIONES
+
+Alineación con la planeación
+La sesión 8 establece creación y selección de arreglos NumPy, operaciones
+elemento a elemento y estadísticos básicos para obtener una magnitud derivada.
+La clase utiliza ensayos mecánicos para variar el contexto del Día 7.
+Las gráficas de Matplotlib y la enseñanza de assert corresponden al Día 9.
+El verificador es una herramienta de preparación docente, no un tema adicional
+que el alumnado deba aprender en esta sesión.
+
+Formato
+18 programas numerados: nueve pares.
+Impares: sintaxis con datos genéricos y comentarios.
+Pares: problema de ingeniería, datos con unidades, supuestos y resultado esperado.
+Cada programa se ejecuta por separado, sin depender de ejecutar otro antes.
+Todos usan datos incluidos en el código y muestran resultados en consola.
+No crean CSV ni modifican registro_ingenieria.csv del Día 7.
+
+Temas y archivos
+01_arreglos_sintaxis.py / 02_arreglos_ap.py
+   np.array, dtype, ndim, shape, size, arreglos de uno y dos ejes.
+   Organizar fuerzas y alargamientos correspondientes.
+
+03_secuencias_sintaxis.py / 04_secuencias_ap.py
+   arange, linspace, zeros, ones y diferencia entre puntos e intervalos.
+   Preparar una consigna teórica de cinco escalones de carga.
+
+05_seleccion_sintaxis.py / 06_seleccion_ap.py
+   Índices, cortes, pasos, filas y columnas.
+   Consultar el tramo central de una tabla de observaciones.
+
+07_copias_sintaxis.py / 08_copias_ap.py
+   Referencias, vistas, copy y memoria compartida.
+   Corregir un desfase conocido conservando la lectura cruda.
+
+09_operaciones_sintaxis.py / 10_operaciones_ap.py
+   Operaciones por posición y aplicación de un escalar.
+   Calcular esfuerzo, deformación y porcentaje de deformación.
+
+11_funciones_numericas_sintaxis.py / 12_funciones_numericas_ap.py
+   abs, sqrt, sin, round y dominio de una función.
+   Obtener la magnitud de una fuerza de componentes perpendiculares.
+
+13_mascaras_sintaxis.py / 14_mascaras_ap.py
+   Comparaciones, máscaras, isfinite, &, |, ~, any, all y conteo.
+   Filtrar observaciones sin perder la correspondencia de sus magnitudes.
+
+15_estadisticos_sintaxis.py / 16_estadisticos_ap.py
+   Suma, mínimo, máximo, media, mediana, amplitud y desviación estándar.
+   Diferencia entre divisor N y N-1; ampliación con axis.
+   Resumir esfuerzos máximos observados en cinco ensayos independientes.
+
+17_integrador_sintaxis.py / 18_integrador_traccion_ap.py
+   Combinar creación, selección, cálculo y resumen usando funciones.
+   Analizar un ensayo con observaciones inválidas y estimar un módulo aparente.
+
+Propuesta de distribución de los 90 minutos
+01-02: 10 min; 03-04: 8 min; 05-06: 10 min; 07-08: 7 min.
+09-10: 15 min; 11-12: 8 min; 13-14: 10 min; 15-16: 12 min; 17-18: 10 min.
+La tabla de estadísticos por eje puede dejarse como ampliación si el grupo
+requiere más tiempo en máscaras o en el cálculo de magnitudes.
+Los comentarios permiten volver a estudiar los ejemplos después de clase.
+
+Preparación y ejecución
+Verificado en este equipo con Python 3.14.7 y NumPy 2.5.3.
+NumPy ya estaba instalado; no fue necesario modificar el entorno.
+Desde la carpeta Dia 8:
+    python -c "import numpy; print(numpy.__version__)"
+Si se prepara otro entorno y falta la dependencia:
+    python -m pip install -r requirements.txt
+
+Ejemplos de ejecución:
+    python 01_arreglos_sintaxis.py
+    python 02_arreglos_ap.py
+    python 18_integrador_traccion_ap.py
+Pruebas reproducibles:
+    python pruebas/verificar_dia8.py
+
+Los scripts pueden ejecutarse por ruta absoluta desde otro directorio.
+No solicitan entrada por teclado ni descargan datos.
+
+Problema integrador
+Una probeta rectangular tiene ancho inicial 20 mm, espesor inicial 2 mm
+y longitud inicial 100 mm. Se registran ocho parejas fuerza-alargamiento.
+Tres capturas contienen NaN, una fuerza negativa o un alargamiento infinito.
+Se conservan los arreglos originales y se calculan magnitudes solo para las
+cinco parejas válidas, incluida la observación de carga cero.
+
+Área inicial = ancho * espesor = 40 mm².
+Esfuerzo ingenieril = fuerza / área inicial; N/mm² equivale a MPa.
+Deformación ingenieril = alargamiento / longitud inicial; no tiene unidades.
+Módulo aparente = esfuerzo / deformación para parejas estrictamente positivas.
+El punto 0/0 no se utiliza para el módulo y no se divide antes de seleccionarlo.
+
+Resultados esperados
+Observaciones válidas: 1, 2, 3, 4, 5.
+Por revisar: 6, 7, 8.
+Esfuerzos: 0, 50, 100, 150, 200 MPa.
+Deformaciones: 0, 0.00025, 0.00050, 0.00075, 0.00100.
+Media y mediana del esfuerzo: 100 MPa.
+Máximo: 200 MPa. Desviación descriptiva con divisor N: 70.7107 MPa.
+IDs que alcanzan el umbral didáctico de 150 MPa: 4 y 5.
+Módulos aparentes de observaciones 2-5: 200 GPa.
+
+Supuestos e interpretación
+El ejemplo supone carga axial uniforme, pequeñas deformaciones y un tramo
+elástico lineal. Los datos son sintéticos y no sustituyen un ensayo normalizado.
+El umbral de 150 MPa solo sirve para practicar selección; no es un límite de
+seguridad ni de falla. La media de los niveles de una rampa no representa
+variabilidad entre probetas. El programa 16 trabaja con ensayos independientes.
+Los estadísticos descriptivos no son automáticamente incertidumbres de medición.
+
+Reto diario sugerido
+Analiza fuerzas [0, 1000, 2000, 3000, 4000] N y alargamientos
+[0, 0.025, 0.050, 0.075, 0.100] mm para una probeta de ancho 10 mm,
+espesor 2 mm y longitud inicial 100 mm.
+Crea los arreglos, calcula esfuerzo y deformación, selecciona esfuerzos
+mayores o iguales a 150 MPa y resume media, máximo y desviación del esfuerzo.
+Conserva las entradas y explica qué sucede con la observación de carga cero
+al calcular el módulo aparente.
+Recursos: Python, NumPy y los temas vistos hasta hoy; no se necesitan gráficas,
+pandas ni lectura de archivos nuevos.
+Evidencia: un .py ejecutable y una conclusión breve con unidades y supuestos.
+Referencia docente: media=100 MPa, máximo=200 MPa, IDs seleccionados 4 y 5.
+
+Conexión con el Día 9
+Las series de esfuerzo y deformación permiten representar el comportamiento
+de un escenario y compararlo con otro mediante Matplotlib.
+Los valores de referencia de esta clase servirán para introducir assert.
+La visualización y la comparación gráfica quedan para esa sesión.
+
+Fuentes consultadas
+Planeación local: curso python para ing/Planeacion-del-curso.md, sesión 8.
+Acuerdos locales: curso python para ing/Memoria-del-curso.md.
+Referencias técnicas de NumPy:
+https://numpy.org/doc/stable/user/absolute_beginners.html
+https://numpy.org/doc/stable/user/quickstart.html
+https://numpy.org/doc/stable/reference/generated/numpy.std.html
+
+Evidencia de verificación
+VERIFICACION_DIA8.txt: resultados, alcance y limitaciones.
+pruebas/salida_ejecucion.txt: consola de los 18 scripts ejecutados por separado.
+pruebas/resultado_pruebas.txt: resultado de la batería automatizada.
+pruebas/verificar_dia8.py: comprobaciones que se pueden repetir.

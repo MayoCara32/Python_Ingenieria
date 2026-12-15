@@ -1,0 +1,5 @@
+id_muestra,etapa,ph,turbidez_ntu,oxigeno_mg_l,temperatura_c
+M01,Entrada,7.1,45.0,2.1,22.5
+M02,Sedimentador,7.0,18.5,4.8,23.0
+M03,Filtro,7.1,5.2,6.1,22.8
+M04,Salida,7.3,2.8,7.0,22.2

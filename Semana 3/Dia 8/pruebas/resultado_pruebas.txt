@@ -1,0 +1,16 @@
+test_01_compilacion_y_pares (__main__.PruebasDia8.test_01_compilacion_y_pares) ... ok
+test_02_ejecucion_de_todos_los_ejemplos (__main__.PruebasDia8.test_02_ejecucion_de_todos_los_ejemplos) ... ok
+test_03_creacion_secuencias_y_seleccion (__main__.PruebasDia8.test_03_creacion_secuencias_y_seleccion) ... ok
+test_04_vistas_y_copias (__main__.PruebasDia8.test_04_vistas_y_copias) ... ok
+test_05_calculos_de_las_aplicaciones (__main__.PruebasDia8.test_05_calculos_de_las_aplicaciones) ... ok
+test_06_mascaras_y_correspondencia (__main__.PruebasDia8.test_06_mascaras_y_correspondencia) ... ok
+test_07_estadisticos_con_referencia_independiente (__main__.PruebasDia8.test_07_estadisticos_con_referencia_independiente) ... ok
+test_08_integrador_y_preservacion_de_entradas (__main__.PruebasDia8.test_08_integrador_y_preservacion_de_entradas) ... ok
+test_09_vacios_invalidos_y_ceros (__main__.PruebasDia8.test_09_vacios_invalidos_y_ceros) ... ok
+test_10_formas_y_geometria_invalidas (__main__.PruebasDia8.test_10_formas_y_geometria_invalidas) ... ok
+test_11_otro_escenario_con_calculo_manual (__main__.PruebasDia8.test_11_otro_escenario_con_calculo_manual) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.699s
+
+OK

@@ -23,7 +23,6 @@ print("Tabla:\n", tabla)
 print("Forma de la tabla:", tabla.shape)
 print("Filas con len:", len(tabla))
 print("Elementos con size:", tabla.size)
-
 # No confundas len(tabla), que cuenta el primer eje, con el total de elementos.
 # Para conservar decimales elige float ANTES de asignarlos: un arreglo entero
 # no se convierte automáticamente al asignarle 2.5; podría perder la fracción.

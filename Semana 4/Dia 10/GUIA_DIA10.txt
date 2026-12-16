@@ -1,0 +1,43 @@
+DÍA 10 · Diseño y primera versión del proyecto de ingeniería
+
+Al terminar la sesión, el grupo entregará un esquema del algoritmo y un programa que decida si un lote de fabricación cabe en el tiempo disponible de una estación. Los programas impares introducen la técnica con datos genéricos. Los pares resuelven una parte del mismo proyecto. Ejecuta cada archivo por separado con Python 3. Solo se necesita la biblioteca estándar.
+
+Recorrido de 90 minutos
+01–02 · 10 min · Acotar la pregunta, acordar el criterio de aceptación y explicitar supuestos.
+03–04 · 10 min · Separar tiempo fijo y tiempo por pieza. Convertir minutos a segundos.
+05–06 · 10 min · Leer una tabla e identificar qué representa cada fila y cada columna.
+07–08 · 10 min · Definir entradas aceptables, comunicar errores y devolver resultados.
+09–10 · 15 min · Trazar el algoritmo a mano con cero piezas y con un pedido real.
+11–12 · 15 min · Diseñar casos de referencia y probar la frontera a un segundo del cierre.
+13–14 · 20 min · Ejecutar el prototipo, interpretar el margen y resolver el reto.
+
+Esquema del algoritmo del equipo
+1. Leer lotes_ejemplo.csv y comprobar el encabezado.
+2. Por cada fila, identificar el lote y convertir sus cuatro parámetros a enteros.
+3. Si falta un dato o incumple el mínimo, indicar la línea, contarla para revisión y pasar a la siguiente.
+4. Convertir el tiempo disponible a segundos. Para un lote vacío asignar cero segundos de preparación. Para uno con piezas convertir la preparación a segundos.
+5. Sumar la preparación y el producto de piezas por segundos de ciclo.
+6. Restar el tiempo requerido al disponible. Con margen mayor o igual a cero el lote cabe.
+7. Mostrar tiempo requerido, margen y decisión por lote. Contar lotes que caben, que exceden el turno y filas por revisar.
+
+Datos, unidades y alcance
+La fuente lotes_ejemplo.csv contiene cuatro escenarios sintéticos independientes. Cada uno dispone de su propia ventana. El modelo representa una estación con producción secuencial, sin paradas, con la misma duración para todas las piezas del lote.
+lote identifica el escenario. piezas es una cantidad entera desde cero. preparacion_min y disponible_min son minutos enteros desde cero. ciclo_s indica segundos enteros por pieza y debe ser positivo. Los resultados se comparan con precisión de un segundo.
+
+Primera versión ejecutable
+Desde esta carpeta ejecuta:
+    python 14_integrador_turno_ap.py
+Los programas 06 y 14 localizan el CSV junto al código. Para la práctica de pruebas, ejecuta:
+    python 12_casos_prueba_ap.py
+
+Referencias manuales
+L01 · 120 + 11 × 30 = 450 s. En 480 s disponibles sobran 30 s.
+L02 · 120 + 10 × 30 = 420 s. Cabe exactamente en 420 s.
+L03 · 60 + 1 × 61 = 121 s. Falta 1 s en una ventana de 120 s.
+L04 · Cero piezas. Requiere 0 s y cabe en una ventana de 0 s.
+
+Reto para entregar
+Copia la carpeta del Día 10. Añade al CSV un lote con 21 piezas, 5 min de preparación, 45 s por pieza y 20 min disponibles. Predice el resultado y compruébalo con el prototipo. Encuentra cuántas piezas completas caben como máximo en ese turno y prueba los dos lotes consecutivos que delimitan la respuesta. Entrega el esquema de pasos, el .py, las filas de prueba y dos frases que justifiquen la decisión con unidades. Usa funciones, condicionales, lectura de CSV y las comprobaciones del Día 9.
+
+Conexión con el Día 11
+Los tiempos requeridos y disponibles permiten preparar una comparación gráfica. Los resultados manuales de esta sesión servirán como referencia al integrar y depurar el proyecto.
